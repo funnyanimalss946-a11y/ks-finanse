@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KS FINANSE A.W.J.Z. | Doradztwo Finansowe</title>
+    <meta name="description" content="Spokojne decyzje finansowe. Oddłużanie, konsolidacja, pożyczki, kredyty hipoteczne oraz lokaty i konta dopasowane do Twoich planów.">
+    
+    <!-- Czcionki Google Fonts: Inter & Cormorant Garamond dla luksusowych akcentów -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        pearl: {
+                            50: '#fcfcfd',
+                            100: '#f8f9fa',
+                            200: '#eef0f3',
+                            300: '#e2e5ea',
+                        },
+                        silver: {
+                            300: '#cfd4dc',
+                            400: '#b0b7c3',
+                            500: '#8e96a4',
+                        },
+                        graphite: {
+                            500: '#5c636e',
+                            700: '#3f454e',
+                            800: '#2d3138',
+                            900: '#1f2228',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(45, 49, 56, 0.06)',
+                        'card': '0 4px 24px -4px rgba(45, 49, 56, 0.04)',
+                        'card-hover': '0 14px 36px -6px rgba(45, 49, 56, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtelne tło z delikatnym gradientem perłowym */
+        body {
+            background-color: #f8f9fa;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.9) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(238, 240, 243, 0.9) 0px, transparent 50%);
+            color: #2d3138;
+        }
+
+        /* Animacja pojawiania się sekcji przy przewijaniu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stylizacja suwaka (range slider) w srebrno-grafitowym motywie */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #cfd4dc, #e2e5ea);
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2d3138;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(45, 49, 56, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            background: #1f2228;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2d3138;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(45, 49, 56, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        /* Delikatne obramowanie kart premium */
+        .premium-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.85) 100%);
+            border: 1px solid rgba(207, 212, 220, 0.55);
+            backdrop-filter: blur(8px);
+        }
+        .premium-card:hover {
+            border-color: rgba(142, 150, 164, 0.6);
+        }
+
+        /* Efekt szkła dla nawigacji */
+        .glass-nav {
+            background: rgba(248, 249, 250, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(207, 212, 220, 0.45);
+        }
+
+        /* Srebrny gradient tekstu */
+        .silver-text {
+            background: linear-gradient(135deg, #2d3138 0%, #5c636e 50%, #2d3138 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-silver-300 selection:text-graphite-900 overflow-x-hidden">
+
+    <!-- ==========================================
+         1. NAWIGACJA (STICKY HEADER)
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo KS FINANSE A.W.J.Z. -->
+                <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+                    <!-- Własne delikatne logo SVG -->
+                    <svg class="w-11 h-11 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="silverLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8e96a4"/>
+                                <stop offset="50%" stop-color="#b8bfc9"/>
+                                <stop offset="100%" stop-color="#6b7280"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Cienki srebrny okrąg z delikatną przerwą na strzałkę -->
+                        <path d="M 76 21 A 41 41 0 1 0 89 41" stroke="url(#silverLogoGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M 22 79 A 41 41 0 0 0 27 83" stroke="url(#silverLogoGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Monogram K -->
+                        <path d="M 33 34 V 66 M 47 34 L 33 50 L 47 66" stroke="url(#silverLogoGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Monogram S -->
+                        <path d="M 67 39 C 67 33 54 33 54 41 C 54 49 68 49 68 58 C 68 66 53 66 53 59" stroke="url(#silverLogoGrad)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Subtelna rosnąca strzałka przecinająca znak -->
+                        <path d="M 25 72 L 46 53 L 54 58 L 80 28" stroke="url(#silverLogoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 71 28 L 80 28 L 80 37" stroke="url(#silverLogoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-sans text-lg sm:text-xl font-light tracking-[0.22em] text-graphite-800">KS FINANSE</span>
+                        <span class="font-sans text-[10px] tracking-[0.38em] text-graphite-500 mt-1">A.W.J.Z.</span>
+                    </div>
+                </a>
+
+                <!-- Linki nawigacji (Desktop) -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#oferta" class="text-sm font-medium text-graphite-500 hover:text-graphite-800 transition-colors">Oferta</a>
+                    <a href="#jak-dzialamy" class="text-sm font-medium text-graphite-500 hover:text-graphite-800 transition-colors">Jak działamy</a>
+                    <a href="#kalkulator" class="text-sm font-medium text-graphite-500 hover:text-graphite-800 transition-colors">Kalkulator</a>
+                    <a href="#o-nas" class="text-sm font-medium text-graphite-500 hover:text-graphite-800 transition-colors">O nas</a>
+                    <a href="#kontakt" class="text-sm font-medium text-graphite-500 hover:text-graphite-800 transition-colors">Kontakt</a>
+                </nav>
+
+                <!-- Przycisk CTA (Desktop) -->
+                <div class="hidden lg:flex items-center">
+                    <a href="tel:661602655" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-graphite-800 text-pearl-50 text-sm font-medium hover:bg-graphite-900 transition-all shadow-sm hover:shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                        Zadzwoń teraz
+                    </a>
+                </div>
+
+                <!-- Przycisk menu mobilnego (Hamburger) -->
+                <button id="mobile-menu-btn" aria-label="Otwórz menu" class="lg:hidden p-2 rounded-lg text-graphite-700 hover:bg-pearl-200 transition-colors focus:outline-none">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu mobilne -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-pearl-50/95 backdrop-blur-md border-b border-silver-300/60 px-4 pt-2 pb-6 shadow-soft">
+            <div class="flex flex-col space-y-3">
+                <a href="#oferta" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-graphite-700 hover:bg-pearl-200">Oferta</a>
+                <a href="#jak-dzialamy" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-graphite-700 hover:bg-pearl-200">Jak działamy</a>
+                <a href="#kalkulator" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-graphite-700 hover:bg-pearl-200">Kalkulator</a>
+                <a href="#o-nas" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-graphite-700 hover:bg-pearl-200">O nas</a>
+                <a href="#kontakt" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-graphite-700 hover:bg-pearl-200">Kontakt</a>
+                <div class="pt-3 border-t border-silver-300/50">
+                    <a href="tel:661602655" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-graphite-800 text-pearl-50 text-sm font-medium shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                        Zadzwoń: 661 602 655
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ==========================================
+             2. SEKCJA HERO
+        =========================================== -->
+        <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Subtelne geometryczne linie srebrne w tle -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <svg class="absolute -right-24 -top-24 w-[600px] h-[600px] text-silver-300/40" viewBox="0 0 600 600" fill="none">
+                    <circle cx="300" cy="300" r="240" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="300" cy="300" r="180" stroke="currentColor" stroke-width="0.75"/>
+                    <line x1="0" y1="300" x2="600" y2="300" stroke="currentColor" stroke-width="0.75"/>
+                    <line x1="300" y1="0" x2="300" y2="600" stroke="currentColor" stroke-width="0.75"/>
+                </svg>
+                <svg class="absolute -left-32 bottom-0 w-[450px] h-[450px] text-silver-300/35" viewBox="0 0 400 400" fill="none">
+                    <circle cx="200" cy="200" r="160" stroke="currentColor" stroke-width="1"/>
+                    <line x1="20" y1="380" x2="380" y2="20" stroke="currentColor" stroke-width="0.75"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pearl-200/80 border border-silver-300/60 text-xs font-medium tracking-widest uppercase text-graphite-500 mb-8 reveal">
+                        <span class="w-1.5 h-1.5 rounded-full bg-graphite-500"></span>
+                        Doradztwo Finansowe
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-graphite-900 leading-[1.15] mb-6 reveal">
+                        Uporządkuj swoje finanse i wybierz rozwiązanie dopasowane do Twoich planów.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-graphite-500 font-light leading-relaxed max-w-2xl mx-auto mb-10 reveal">
+                        Spokojne decyzje finansowe zaczynają się od jednej rozmowy. Pomagamy przejrzyście, dyskretnie i bez zbędnych komplikacji dobrać najlepsze możliwości dla Twojego budżetu.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                        <a href="#kontakt" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-graphite-800 text-pearl-50 text-sm font-medium hover:bg-graphite-900 transition-all shadow-soft hover:shadow-card-hover">
+                            Umów rozmowę
+                        </a>
+                        <a href="#oferta" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-graphite-800 border border-silver-300 text-sm font-medium hover:bg-pearl-200 hover:border-silver-400 transition-all">
+                            Sprawdź ofertę
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subtelny separator liniowy -->
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="h-px w-full bg-gradient-to-r from-transparent via-silver-300 to-transparent"></div>
+        </div>
+
+        <!-- ==========================================
+             3. SEKCJA OFERTA (5 KART)
+        =========================================== -->
+        <section id="oferta" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-medium tracking-[0.25em] uppercase text-graphite-500">Zakres usług</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-graphite-900 mt-3 mb-4">
+                        Kompleksowe wsparcie finansowe
+                    </h2>
+                    <p class="text-graphite-500 font-light">
+                        Wybierz obszar, w którym potrzebujesz pomocy — zajmiemy się analizą i przeprowadzimy Cię przez cały proces krok po kroku.
+                    </p>
+                </div>
+
+                <!-- Siatka 5 eleganckich kart -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    
+                    <!-- Karta 1: Konsolidacja -->
+                    <div class="premium-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal">
+                        <div class="w-12 h-12 rounded-xl bg-pearl-200 border border-silver-300/60 flex items-center justify-center text-graphite-700 mb-6 group-hover:bg-graphite-800 group-hover:text-pearl-50 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-medium text-graphite-900 mb-3">Konsolidacja</h3>
+                        <p class="text-sm text-graphite-500 leading-relaxed font-light mb-6">
+                            Połączenie kilku zobowiązań w jedną, uporządkowaną ratę dopasowaną do możliwości Twojego domowego budżetu.
+                        </p>
+                        <a href="#kontakt" class="inline-flex items-center text-sm font-medium text-graphite-700 hover:text-graphite-900 group-hover:translate-x-1 transition-all">
+                            Dowiedz się więcej
+                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Karta 2: Pożyczki -->
+                    <div class="premium-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal">
+                        <div class="w-12 h-12 rounded-xl bg-pearl-200 border border-silver-300/60 flex items-center justify-center text-graphite-700 mb-6 group-hover:bg-graphite-800 group-hover:text-pearl-50 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-medium text-graphite-900 mb-3">Pożyczki</h3>
+                        <p class="text-sm text-graphite-500 leading-relaxed font-light mb-6">
+                            Elastyczne wsparcie finansowe na bieżące wydatki, remonty oraz cele osobiste — szybko i na jasnych warunkach.
+                        </p>
+                        <a href="#kontakt" class="inline-flex items-center text-sm font-medium text-graphite-700 hover:text-graphite-900 group-hover:translate-x-1 transition-all">
+                            Dowiedz się więcej
+                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Karta 3: Kredyty hipoteczne -->
+                    <div class="premium-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal">
+                        <div class="w-12 h-12 rounded-xl bg-pearl-200 border border-silver-300/60 flex items-center justify-center text-graphite-700 mb-6 group-hover:bg-graphite-800 group-hover:text-pearl-50 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-medium text-graphite-900 mb-3">Kredyty hipoteczne</h3>
+                        <p class="text-sm text-graphite-500 leading-relaxed font-light mb-6">
+                            Profesjonalna pomoc przy finansowaniu zakupu mieszkania, domu lub działki na czytelnych, bezpiecznych zasadach.
+                        </p>
+                        <a href="#kontakt" class="inline-flex items-center text-sm font-medium text-graphite-700 hover:text-graphite-900 group-hover:translate-x-1 transition-all">
+                            Dowiedz się więcej
+                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Karta 4: Lokaty i konta -->
+                    <div class="premium-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal md:col-span-1 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-xl bg-pearl-200 border border-silver-300/60 flex items-center justify-center text-graphite-700 mb-6 group-hover:bg-graphite-800 group-hover:text-pearl-50 transition-colors duration-300">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-medium text-graphite-900 mb-3">Lokaty i konta</h3>
+                        <p class="text-sm text-graphite-500 leading-relaxed font-light mb-6">
+                            Wygodne rozwiązania do codziennych rozliczeń, płatności bezgotówkowych oraz systematycznego oszczędzania środków.
+                        </p>
+                        <a href="#kontakt" class="inline-flex items-center text-sm font-medium text-graphite-700 hover:text-graphite-900 group-hover:translate-x-1 transition-all">
+                            Dowiedz się więcej
+                            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Karta 5: Oddłużanie (wyróżniona na desktopie szerokością) -->
+                    <div class="premium-card rounded-2xl p-8 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal md:col-span-1 lg:col-span-2 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-48 h-48 bg-gradient-to-bl from-pearl-200 to-transparent rounded-bl-full pointer-events-none"></div>
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-pearl-200 border border-silver-300/60 flex items-center justify-center text-graphite-700 mb-6 group-hover:bg-graphite-800 group-hover:text-pearl-50 transition-colors duration-300">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-medium text-graphite-900 mb-3">Oddłużanie</h3>
+                            <p class="text-sm text-graphite-500 leading-relaxed font-light mb-6 max-w-xl">
+                                Dyskretne i rzeczowe porządkowanie trudniejszej sytuacji finansowej krok po kroku. Pomagamy odzyskać spokój, finansowy oddech oraz realną stabilizację.
+                            </p>
+                        </div>
+                        <div>
+                            <a href="#kontakt" class="inline-flex items-center text-sm font-medium text-graphite-700 hover:text-graphite-900 group-hover:translate-x-1 transition-all">
+                                Porozmawiaj z doradcą
+                                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. SEKCJA „JAK DZIAŁAMY”
+        =========================================== -->
+        <section id="jak-dzialamy" class="py-20 lg:py-28 bg-pearl-200/50 border-y border-silver-300/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <span class="text-xs font-medium tracking-[0.25em] uppercase text-graphite-500">Proces współpracy</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-graphite-900 mt-3 mb-4">
+                        Jak działamy?
+                    </h2>
+                    <p class="text-graphite-500 font-light">
+                        Prosty, przejrzysty schemat bez zbędnego chaosu i skomplikowanych procedur.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Linia łącząca na desktopie -->
+                    <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-silver-300 via-silver-400 to-silver-300 z-0"></div>
+
+                    <!-- Krok 1 -->
+                    <div class="relative z-10 text-center reveal">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-white border border-silver-300/80 shadow-soft flex items-center justify-center mb-6">
+                            <span class="font-serif text-3xl font-medium text-graphite-800">01</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-graphite-900 mb-2">Krótka rozmowa</h3>
+                        <p class="text-sm text-graphite-500 font-light leading-relaxed max-w-xs mx-auto">
+                            Poznajemy Twoją aktualną sytuację oraz plany. Nie musisz od razu kompletować żadnych dokumentów.
+                        </p>
+                    </div>
+
+                    <!-- Krok 2 -->
+                    <div class="relative z-10 text-center reveal">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-white border border-silver-300/80 shadow-soft flex items-center justify-center mb-6">
+                            <span class="font-serif text-3xl font-medium text-graphite-800">02</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-graphite-900 mb-2">Analiza i dobór</h3>
+                        <p class="text-sm text-graphite-500 font-light leading-relaxed max-w-xs mx-auto">
+                            Porównujemy realne możliwości i przedstawiamy klarowne, najkorzystniejsze rozwiązania dopasowane do Ciebie.
+                        </p>
+                    </div>
+
+                    <!-- Krok 3 -->
+                    <div class="relative z-10 text-center reveal">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-white border border-silver-300/80 shadow-soft flex items-center justify-center mb-6">
+                            <span class="font-serif text-3xl font-medium text-graphite-800">03</span>
+                        </div>
+                        <h3 class="text-lg font-medium text-graphite-900 mb-2">Wsparcie do finału</h3>
+                        <p class="text-sm text-graphite-500 font-light leading-relaxed max-w-xs mx-auto">
+                            Towarzyszymy Ci na każdym etapie formalności — spokojnie, dyskretnie i bez niedomówień.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. INTERAKTYWNY KALKULATOR RATY
+        =========================================== -->
+        <section id="kalkulator" class="py-20 lg:py-28">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="premium-card rounded-3xl p-6 sm:p-10 lg:p-12 shadow-soft reveal">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-medium tracking-[0.25em] uppercase text-graphite-500">Narzędzie online</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-medium text-graphite-900 mt-2 mb-3">
+                            Kalkulator orientacyjnej raty
+                        </h2>
+                        <p class="text-sm text-graphite-500 font-light">
+                            Sprawdź przybliżoną wysokość miesięcznej raty dla kredytu lub konsolidacji.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <!-- Suwaki -->
+                        <div class="lg:col-span-7 space-y-8">
+                            <!-- Kwota -->
+                            <div>
+                                <div class="flex justify-between items-end mb-3">
+                                    <label for="calc-amount" class="text-sm font-medium text-graphite-700">Kwota finansowania</label>
+                                    <span id="calc-amount-display" class="text-xl font-semibold text-graphite-900">50 000 zł</span>
+                                </div>
+                                <input id="calc-amount" type="range" min="10000" max="300000" step="5000" value="50000">
+                                <div class="flex justify-between text-xs text-graphite-500 mt-2">
+                                    <span>10 000 zł</span>
+                                    <span>300 000 zł</span>
+                                </div>
+                            </div>
+
+                            <!-- Okres spłaty -->
+                            <div>
+                                <div class="flex justify-between items-end mb-3">
+                                    <label for="calc-months" class="text-sm font-medium text-graphite-700">Okres spłaty</label>
+                                    <span id="calc-months-display" class="text-xl font-semibold text-graphite-900">60 mies.</span>
+                                </div>
+                                <input id="calc-months" type="range" min="12" max="120" step="6" value="60">
+                                <div class="flex justify-between text-xs text-graphite-500 mt-2">
+                                    <span>12 miesięcy</span>
+                                    <span>120 miesięcy</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wynik -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-pearl-100 border border-silver-300/70 rounded-2xl p-6 sm:p-8 text-center">
+                                <p class="text-xs uppercase tracking-[0.2em] text-graphite-500 mb-2">Szacunkowa rata</p>
+                                <div class="font-serif text-4xl sm:text-5xl font-semibold text-graphite-900 mb-1">
+                                    <span id="calc-result">1 062</span> <span class="text-2xl font-normal">zł</span>
+                                </div>
+                                <p class="text-xs text-graphite-500 mb-6">miesięcznie</p>
+                                <a href="#kontakt" class="block w-full py-3 rounded-full bg-graphite-800 text-pearl-50 text-sm font-medium hover:bg-graphite-900 transition-colors">
+                                    Zapytaj o dokładną ofertę
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-graphite-500/80 text-center mt-8 leading-relaxed">
+                        * Wyliczenie ma charakter wyłącznie orientacyjny i nie stanowi oferty w rozumieniu Kodeksu Cywilnego. Ostateczna wysokość raty zależy od indywidualnej oceny zdolności kredytowej oraz aktualnych warunków wybranej instytucji finansowej (przyjęte przykładowe oprocentowanie: 9,9% w skali roku).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. SEKCJA O NAS / DLACZEGO MY
+        =========================================== -->
+        <section id="o-nas" class="py-20 lg:py-28 bg-pearl-200/40 border-y border-silver-300/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <div class="reveal">
+                        <span class="text-xs font-medium tracking-[0.25em] uppercase text-graphite-500">O nas</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-graphite-900 mt-3 mb-6 leading-tight">
+                            Partner, któremu możesz powierzyć swoje finanse.
+                        </h2>
+                        <p class="text-graphite-500 font-light leading-relaxed mb-6">
+                            W <strong class="font-medium text-graphite-800">KS FINANSE A.W.J.Z.</strong> wierzymy, że dobre doradztwo finansowe opiera się na spokoju, uczciwości i jasnej komunikacji. Nie zarzucamy Cię niezrozumiałym żargonem — tłumaczymy każdą możliwość w prosty i przejrzysty sposób.
+                        </p>
+                        <p class="text-graphite-500 font-light leading-relaxed">
+                            Niezależnie od tego, czy potrzebujesz uporządkować obecne zobowiązania, czy sfinansować nowe plany, każdą sprawę traktujemy indywidualnie i z pełną dyskrecją.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+                        <div class="premium-card rounded-2xl p-6 shadow-card">
+                            <div class="w-9 h-9 rounded-lg bg-pearl-200 flex items-center justify-center text-graphite-700 mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-medium text-graphite-900 mb-1.5">Pełna dyskrecja</h3>
+                            <p class="text-xs text-graphite-500 font-light leading-relaxed">Twoje dane i sytuacja finansowa pozostają wyłącznie między nami.</p>
+                        </div>
+
+                        <div class="premium-card rounded-2xl p-6 shadow-card">
+                            <div class="w-9 h-9 rounded-lg bg-pearl-200 flex items-center justify-center text-graphite-700 mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-medium text-graphite-900 mb-1.5">Przejrzyste zasady</h3>
+                            <p class="text-xs text-graphite-500 font-light leading-relaxed">Jasno omawiamy koszty, warunki oraz każdy kolejny krok.</p>
+                        </div>
+
+                        <div class="premium-card rounded-2xl p-6 shadow-card">
+                            <div class="w-9 h-9 rounded-lg bg-pearl-200 flex items-center justify-center text-graphite-700 mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-medium text-graphite-900 mb-1.5">Indywidualne podejście</h3>
+                            <p class="text-xs text-graphite-500 font-light leading-relaxed">Każda sytuacja jest inna — dopasowujemy rozwiązanie do Twoich realiów.</p>
+                        </div>
+
+                        <div class="premium-card rounded-2xl p-6 shadow-card">
+                            <div class="w-9 h-9 rounded-lg bg-pearl-200 flex items-center justify-center text-graphite-700 mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-base font-medium text-graphite-900 mb-1.5">Oszczędność czasu</h3>
+                            <p class="text-xs text-graphite-500 font-light leading-relaxed">Bez samodzielnego porównywania dziesiątek ofert i zbędnych formalności.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. SEKCJA KONTAKT
+        =========================================== -->
+        <section id="kontakt" class="py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="premium-card rounded-3xl shadow-soft overflow-hidden reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        
+                        <!-- Lewa strona: Dane kontaktowe -->
+                        <div class="lg:col-span-5 bg-graphite-800 text-pearl-50 p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-20 -bottom-20 w-64 h-64 rounded-full border border-white/10 pointer-events-none"></div>
+                            <div class="relative z-10">
+                                <span class="text-xs font-medium tracking-[0.25em] uppercase text-silver-400">Kontakt</span>
+                                <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-3 mb-4">Porozmawiajmy o Twoich możliwościach</h2>
+                                <p class="text-sm text-pearl-300/80 font-light leading-relaxed mb-10">
+                                    Zadzwoń lub napisz wiadomość — odpowiemy sprawnie i bez zobowiązań przedstawimy najlepsze opcje.
+                                </p>
+
+                                <div class="space-y-6">
+                                    <a href="tel:661602655" class="flex items-center gap-4 group">
+                                        <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                                            <svg class="w-5 h-5 text-pearl-100" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="block text-xs text-silver-400">Telefon</span>
+                                            <span class="text-lg font-medium tracking-wide group-hover:underline">661 602 655</span>
+                                        </div>
+                                    </a>
+
+                                    <a href="mailto:ksfinanse.awjz@gmail.com" class="flex items-center gap-4 group">
+                                        <div class="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                                            <svg class="w-5 h-5 text-pearl-100" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <span class="block text-xs text-silver-400">E-mail</span>
+                                            <span class="text-sm sm:text-base font-medium group-hover:underline break-all">ksfinanse.awjz@gmail.com</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 mt-12 pt-6 border-t border-white/10 text-xs text-silver-400">
+                                KS FINANSE A.W.J.Z. &bull; Doradztwo Finansowe
+                            </div>
+                        </div>
+
+                        <!-- Prawa strona: Formularz -->
+                        <div class="lg:col-span-7 p-8 sm:p-12 bg-white/70">
+                            <h3 class="text-xl font-medium text-graphite-900 mb-6">Zostaw wiadomość</h3>
+                            <form id="contact-form" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="name" class="block text-xs font-medium text-graphite-700 mb-1.5">Imię</label>
+                                        <input type="text" id="name" name="name" required placeholder="Jan Kowalski" class="w-full px-4 py-3 rounded-xl bg-pearl-50 border border-silver-300/80 text-sm text-graphite-800 placeholder-silver-400 focus:outline-none focus:border-graphite-700 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="phone" class="block text-xs font-medium text-graphite-700 mb-1.5">Telefon</label>
+                                        <input type="tel" id="phone" name="phone" required placeholder="600 000 000" class="w-full px-4 py-3 rounded-xl bg-pearl-50 border border-silver-300/80 text-sm text-graphite-800 placeholder-silver-400 focus:outline-none focus:border-graphite-700 transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="topic" class="block text-xs font-medium text-graphite-700 mb-1.5">Temat rozmowy</label>
+                                    <select id="topic" name="topic" class="w-full px-4 py-3 rounded-xl bg-pearl-50 border border-silver-300/80 text-sm text-graphite-800 focus:outline-none focus:border-graphite-700 transition-colors">
+                                        <option value="Konsolidacja">Konsolidacja</option>
+                                        <option value="Kredyt gotówkowy">Kredyt gotówkowy</option>
+                                        <option value="Kredyt hipoteczny">Kredyt hipoteczny</option>
+                                        <option value="Oddłużanie">Oddłużanie</option>
+                                        <option value="Lokaty i konta">Lokaty i konta</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-xs font-medium text-graphite-700 mb-1.5">Wiadomość</label>
+                                    <textarea id="message" name="message" rows="4" required placeholder="Opisz krótko, w czym możemy Ci pomóc..." class="w-full px-4 py-3 rounded-xl bg-pearl-50 border border-silver-300/80 text-sm text-graphite-800 placeholder-silver-400 focus:outline-none focus:border-graphite-700 transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-graphite-800 text-pearl-50 text-sm font-medium hover:bg-graphite-900 transition-all shadow-sm hover:shadow-md">
+                                    Wyślij wiadomość
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         8. STOPKA (FOOTER)
+    =========================================== -->
+    <footer class="bg-pearl-200/70 border-t border-silver-300/60 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-silver-300/50">
+                <!-- Logo w stopce -->
+                <a href="#top" class="flex items-center gap-3">
+                    <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 76 21 A 41 41 0 1 0 89 41" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M 33 34 V 66 M 47 34 L 33 50 L 47 66" stroke="#6b7280" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 67 39 C 67 33 54 33 54 41 C 54 49 68 49 68 58 C 68 66 53 66 53 59" stroke="#6b7280" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 25 72 L 46 53 L 54 58 L 80 28" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 71 28 L 80 28 L 80 37" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-sans text-base font-light tracking-[0.22em] text-graphite-800">KS FINANSE</span>
+                        <span class="font-sans text-[9px] tracking-[0.38em] text-graphite-500 mt-1">A.W.J.Z.</span>
+                    </div>
+                </a>
+
+                <!-- Szybkie linki -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-graphite-500">
+                    <a href="#oferta" class="hover:text-graphite-800 transition-colors">Oferta</a>
+                    <a href="#jak-dzialamy" class="hover:text-graphite-800 transition-colors">Jak działamy</a>
+                    <a href="#kalkulator" class="hover:text-graphite-800 transition-colors">Kalkulator</a>
+                    <a href="#o-nas" class="hover:text-graphite-800 transition-colors">O nas</a>
+                    <a href="#kontakt" class="hover:text-graphite-800 transition-colors">Kontakt</a>
+                </div>
+
+                <!-- Dane kontaktowe -->
+                <div class="text-sm text-graphite-500 text-center md:text-right">
+                    <a href="tel:661602655" class="block hover:text-graphite-800 transition-colors font-medium">661 602 655</a>
+                    <a href="mailto:ksfinanse.awjz@gmail.com" class="block hover:text-graphite-800 transition-colors text-xs mt-0.5">ksfinanse.awjz@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-graphite-500/80">
+                <p>&copy; 2026 KS FINANSE A.W.J.Z. Wszelkie prawa zastrzeżone.</p>
+                <p class="text-center sm:text-right">Informacje zawarte na stronie mają charakter informacyjny i nie stanowią oferty handlowej w rozumieniu art. 66 §1 Kodeksu Cywilnego.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Powiadomienie Toast (zamiast alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-graphite-900 text-pearl-50 px-5 py-4 rounded-2xl shadow-xl border border-white/10 flex items-center gap-3 max-w-sm">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                </svg>
+            </div>
+            <div>
+                <p class="text-sm font-medium">Wiadomość została wysłana</p>
+                <p class="text-xs text-silver-400">Dziękujemy za kontakt. Wkrótce oddzwonimy.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SKRYPTY INTERAKTYWNE
+    =========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menu mobilne (Hamburger)
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 2. Animacje pojawiania się sekcji (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            const observerOptions = {
+                root: null,
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Kalkulator orientacyjnej raty
+            const amountSlider = document.getElementById('calc-amount');
+            const monthsSlider = document.getElementById('calc-months');
+            const amountDisplay = document.getElementById('calc-amount-display');
+            const monthsDisplay = document.getElementById('calc-months-display');
+            const resultDisplay = document.getElementById('calc-result');
+
+            function formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+            }
+
+            function calculateInstallment() {
+                const principal = parseFloat(amountSlider.value);
+                const months = parseInt(monthsSlider.value, 10);
+                // Przykładowe oprocentowanie nominalne 9,9% rocznie
+                const monthlyRate = 0.099 / 12;
+
+                // Wzór na ratę równą (annuitetową)
+                const factor = Math.pow(1 + monthlyRate, months);
+                const installment = (principal * monthlyRate * factor) / (factor - 1);
+
+                amountDisplay.textContent = `${formatNumber(principal)} zł`;
+                monthsDisplay.textContent = `${months} mies.`;
+                resultDisplay.textContent = formatNumber(Math.round(installment));
+            }
+
+            amountSlider.addEventListener('input', calculateInstallment);
+            monthsSlider.addEventListener('input', calculateInstallment);
+            calculateInstallment();
+
+            // 4. Formularz kontaktowy i powiadomienie Toast
+            const contactForm = document.getElementById('contact-form');
+            const toast = document.getElementById('toast');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Wyświetlenie powiadomienia Toast
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                // Reset formularza
+                contactForm.reset();
+
+                // Ukrycie powiadomienia po 4.5 sekundach
+                setTimeout(() => {
+                    toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 4500);
+            });
+        });
+    </script>
+</body>
+</html>
